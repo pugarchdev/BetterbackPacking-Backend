@@ -7,6 +7,7 @@ import photosRoute from "./routes/photos.js";
 import analyticsRoute from "./routes/analytics.js";
 import categoriesRoute from "./routes/categories.js";
 import testimonialsRoute from "./routes/testimonials.js";
+import vehicleEnquiriesRoute from "./routes/vehicleEnquiries.js";
 import sitemapRoute from "./routes/sitemap.js";
 import { basicAuth, requireAdmin } from "./middleware/basicAuth.js";
 const app = express();
@@ -36,6 +37,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/analytics", analyticsRoute);
 app.use("/api/categories", protectWrites, categoriesRoute);
 app.use("/api/testimonials", protectWrites, testimonialsRoute);
+app.use("/api/vehicle-enquiries", vehicleEnquiriesRoute);
 app.use("/api/trips", (req, res, next) => {
   if (req.method === "POST") {
     return tripsRoute(req, res, next);

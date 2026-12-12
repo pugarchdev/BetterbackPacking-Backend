@@ -118,3 +118,25 @@ model Testimonial {
   @@index([status])
   @@index([category])
 }
+
+model VehicleEnquiry {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  name              String
+  mobile            String
+  pickupCity        String
+  destination       String
+  travelDate        String?
+  passengers        String?
+  vehiclePreference String
+  tripType          String
+  gclid             String?
+  utmSource         String?
+  utmMedium         String?
+  utmCampaign       String?
+  utmTerm           String?
+  utmContent        String?
+  landingUrl        String?
+  createdAt         DateTime @default(now())
+
+  @@index([createdAt])
+}
